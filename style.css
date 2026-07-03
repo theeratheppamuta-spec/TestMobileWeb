@@ -1,0 +1,350 @@
+/* ==========================================================================
+   1. Base Setup & Theme Color (สีกรมท่า FinTech ตัดส้มและเขียวมินต์)
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-color: #1e3a8a;
+    /* กรมท่าหลัก */
+    --secondary-color: #3b82f6;
+    /* ฟ้าไอที */
+    --accent-color: #f97316;
+    /* ส้มปะการัง เพิ่มความแอคทีฟ */
+    --success-color: #10b981;
+    /* เขียวออมเงิน */
+    --bg-light: #f8fafc;
+    /* พื้นหลังสะอาดตา */
+    --text-dark: #0f172a;
+    /* ตัวหนังสือหลัก */
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    min-height: 100vh;
+    padding-bottom: 70px;
+    /* เว้นพื้นที่ด้านล่างไม่ให้โดน Mobile Nav ทับ */
+}
+
+/* Base Utility Design */
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+    border: 1px solid #e2e8f0;
+}
+
+.text-income {
+    color: var(--success-color);
+    font-weight: bold;
+}
+
+.text-expense {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+.section-desc {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+/* ==========================================================================
+   2. Mobile Navigation UI (เมนูด้านล่างสำหรับจอมือถือ - Default)
+   ========================================================================== */
+.app-header {
+    background: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.brand-icon {
+    color: var(--accent-color);
+}
+
+/* ซ่อนเมนู Desktop บนหน้าจอมือถือ */
+.desktop-nav {
+    display: none;
+}
+
+/* แถบเมนูล่างสุดของมือถือ */
+.mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    border-top: 1px solid #e2e8f0;
+    z-index: 1000;
+}
+
+.mobile-nav-item {
+    text-decoration: none;
+    color: #64748b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 11px;
+    gap: 4px;
+    width: 20%;
+}
+
+.mobile-nav-item i {
+    font-size: 18px;
+}
+
+.mobile-nav-item.active {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   3. Content Pages Toggle Style
+   ========================================================================== */
+.main-content {
+    max-width: 600px;
+    /* บีบกรอบมือถือให้พอดี */
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.app-page {
+    display: none;
+    /* ซ่อนทุกหน้าไว้ก่อน */
+}
+
+.app-page.active {
+    display: block;
+    /* แสดงเฉพาะหน้าที่มีคลาส active */
+}
+
+/* UI Elements inside pages */
+.welcome-box {
+    margin-bottom: 20px;
+}
+
+.welcome-box h2 {
+    font-size: 22px;
+    color: var(--primary-color);
+}
+
+.balance-card {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    color: white;
+    text-align: center;
+}
+
+.balance-card h3 {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.balance-card .amount {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.balance-summary {
+    display: flex;
+    justify-content: space-around;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* Quick form */
+.quick-add-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.quick-add-form input {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* AI Mode Styling */
+.ai-card {
+    border: 2px solid #c7d2fe;
+    position: relative;
+}
+
+.ai-badge {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: #e0e7ff;
+    color: #4338ca;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.text-ai {
+    color: #6366f1;
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin-top: 5px;
+    resize: none;
+}
+
+.btn-ai {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    width: 100%;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.ai-result {
+    margin-top: 15px;
+    padding: 15px;
+    background: #f5f3ff;
+    border-left: 4px solid #8b5cf6;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Goals Progress */
+.goal-item {
+    margin-bottom: 15px;
+}
+
+.goal-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.progress-bar {
+    background: #e2e8f0;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: var(--success-color);
+    height: 100%;
+}
+
+/* Profile Avatar */
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    background: #e2e8f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: #64748b;
+    margin: 0 auto 15px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* ==========================================================================
+   4. Desktop Responsive Adjustments (เมื่อเปิดบนหน้าจอคอมฯ กว้างกว่า 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+    body {
+        padding-bottom: 0;
+    }
+
+    /* ยกเลิก padding ด้านล่างของมือถือ */
+
+    /* แสดงเมนูด้านบนแทน */
+    .desktop-nav {
+        display: flex;
+        gap: 15px;
+    }
+
+    .nav-item {
+        text-decoration: none;
+        color: #64748b;
+        font-size: 15px;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 8px;
+        transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+        background: #f1f5f9;
+        color: var(--primary-color);
+    }
+
+    .nav-item.active {
+        background: #e0f2fe;
+        color: var(--secondary-color);
+        font-weight: bold;
+    }
+
+    /* ซ่อนแถบเมนูด้านล่างบนคอมพิวเตอร์ */
+    .mobile-bottom-nav {
+        display: none;
+    }
+
+    /* ขยายความกว้างเนื้อหาให้เหมาะสมกับจอคอม */
+    .main-content {
+        max-width: 900px;
+        padding: 40px 20px;
+    }
+}

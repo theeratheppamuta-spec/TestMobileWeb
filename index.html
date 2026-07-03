@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSM Wealth - การจัดการการเงินส่วนบุคคล</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="logo">
+            <i class="fa-solid fa-wallet brand-icon"></i>
+            <span>TSM <small>Wealth</small></span>
+        </div>
+        
+        <nav class="desktop-nav">
+            <a href="#" class="nav-item active" onclick="switchPage('home')"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="#" class="nav-item" onclick="switchPage('insight')"><i class="fa-solid fa-chart-pie"></i> Insight</a>
+            <a href="#" class="nav-item" onclick="switchPage('survive')"><i class="fa-solid fa-bolt"></i> Survive</a>
+            <a href="#" class="nav-item" onclick="switchPage('goals')"><i class="fa-solid fa-bullseye"></i> Goals</a>
+            <a href="#" class="nav-item" onclick="switchPage('profile')"><i class="fa-solid fa-user"></i> Profile</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        
+        <section id="page-home" class="app-page active">
+            <div class="welcome-box">
+                <h2>สวัสดีตอนเช้า, นักออมเงิน 💸</h2>
+                <p>มาบันทึกรายรับ-รายจ่ายวันนี้ เพื่อวินัยทางการเงินที่ดีกันเถอะ</p>
+            </div>
+            
+            <div class="card shadow-sm balance-card">
+                <h3>ยอดเงินคงเหลือทั้งหมด</h3>
+                <div class="amount">฿ 4,500.00</div>
+                <div class="balance-summary">
+                    <span class="text-income"><i class="fa-solid fa-arrow-down"></i> รายรับ: ฿6,000</span>
+                    <span class="text-expense"><i class="fa-solid fa-arrow-up"></i> รายจ่าย: ฿1,500</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fa-solid fa-plus-circle"></i> บันทึกรายการด่วน</h3>
+                <form class="quick-add-form" onsubmit="event.preventDefault();">
+                    <input type="text" placeholder="ชื่อรายการ เช่น ค่าข้าวเที่ยง" required>
+                    <input type="number" placeholder="จำนวนเงิน (บาท)" required>
+                    <button type="submit" class="btn-primary">บันทึก</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="page-insight" class="app-page">
+            <div class="card">
+                <h2><i class="fa-solid fa-chart-line text-accent"></i> Insight & Analytics</h2>
+                <p class="section-desc">ระบบวิเคราะห์ข้อมูลพฤติกรรมการใช้จ่ายของคุณประจำเดือนนี้</p>
+                
+                <div class="chart-placeholder">
+                    <i class="fa-solid fa-pie-chart" style="font-size: 48px; color: #cbd5e1; margin-bottom: 10px;"></i>
+                    <p>[ แผนภูมิสัดส่วนการใช้จ่าย: อาหาร 40% | เดินทาง 20% | ช้อปปิ้ง 30% | อื่นๆ 10% ]</p>
+                </div>
+
+                <div class="insight-alert warning">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>สัปดาห์นี้คุณใช้จ่ายในหมวด <strong>"ช้อปปิ้ง"</strong> สูงกว่าสัปดาห์ที่แล้ว 15%</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-survive" class="app-page">
+            <div class="card ai-card">
+                <div class="ai-badge">Gemini AI Powered</div>
+                <h2><i class="fa-solid fa-wand-magic-sparkles text-ai"></i> Survive Mode (ทางรอดสิ้นเดือน)</h2>
+                <p class="section-desc">เมื่อเงินเริ่มเหลือน้อย พิมพ์บอก Gemini สิ! ให้ AI ช่วยจัดสรรเงินที่เหลือให้รอดพ้นวิกฤตสิ้นเดือน</p>
+                
+                <div class="input-group">
+                    <label for="ai-prompt">บอกสถานการณ์การเงินของคุณตอนนี้:</label>
+                    <textarea id="ai-prompt" placeholder="เช่น 'ตอนนี้เหลือเงิน 500 บาท แต่อีก 7 วันจะสิ้นเดือน ช่วยวางแผนกินข้าวและเดินทางหน่อยครับ'"></textarea>
+                </div>
+                
+                <button class="btn-ai" onclick="askGeminiAI()"><i class="fa-solid fa-robot"></i> ขอแผนทางรอดจาก AI</button>
+                
+                <div id="ai-result-box" class="ai-result" style="display: none;">
+                    <h4><i class="fa-solid fa-comment-dots"></i> แนะนำแนวทางรอดสำหรับนักศึกษา:</h4>
+                    <p id="ai-response-text"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-goals" class="app-page">
+            <div class="card">
+                <h2><i class="fa-solid fa-trophy text-success"></i> Financial Goals</h2>
+                <p class="section-desc">เป้าหมายเพื่อสร้างวินัยในการเก็บเงินระยะยาว</p>
+                
+                <div class="goal-item">
+                    <div class="goal-info">
+                        <span>ซื้อ iPad สำหรับเรียน</span>
+                        <strong>฿5,000 / ฿15,000</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 33.3%;"></div>
+                    </div>
+                </div>
+
+                <div class="goal-item">
+                    <div class="goal-info">
+                        <span>เงินสำรองฉุกเฉินหลังเรียนจบ</span>
+                        <strong>฿1,200 / ฿10,000</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 12%;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-profile" class="app-page">
+            <div class="card text-center">
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <h2>นายธีระเทพ ปามุทา (โต๋)</h2>
+                <p style="color: #64748b; margin-bottom: 15px;">คณะวิศวกรรมศาสตร์ มทส. (กลุ่ม TSM)</p>
+                
+                <div class="profile-meta">
+                    <div class="meta-item"><strong>กลุ่มเป้าหมาย:</strong> นักศึกษา</div>
+                    <div class="meta-item"><strong>สถานะระบบ:</strong> เชื่อมต่อ Firebase คงที่</div>
+                </div>
+                <button class="btn-outline" style="margin-top: 15px;">แก้ไขข้อมูลส่วนตัว</button>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="mobile-bottom-nav">
+        <a href="#" class="mobile-nav-item active" onclick="switchPage('home')"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="#" class="mobile-nav-item" onclick="switchPage('insight')"><i class="fa-solid fa-chart-pie"></i><span>Insight</span></a>
+        <a href="#" class="mobile-nav-item" onclick="switchPage('survive')"><i class="fa-solid fa-bolt"></i><span>Survive</span></a>
+        <a href="#" class="mobile-nav-item" onclick="switchPage('goals')"><i class="fa-solid fa-bullseye"></i><span>Goals</span></a>
+        <a href="#" class="mobile-nav-item" onclick="switchPage('profile')"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
